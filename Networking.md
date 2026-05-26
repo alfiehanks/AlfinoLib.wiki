@@ -23,7 +23,7 @@ public record MyPacket(int number) implements NetworkPacket<MyPacket> {
     public static final StreamCodec<RegistryFriendlyByteBuf, MyPacket> STREAM_CODEC =
             StreamCodecBuilder.<RegistryFriendlyByteBuf, MyPacket>create()
                     .add(CommonCodecs.INT, MyPacket::number)
-                    .build(values -> new MyPacket((Integer) values.get(0)));
+                    .build(MyPacket::new);
 
     @Override
     public void exec(IPayloadContext context) { //IPayloadContext for NeoForge. Network.Context for Forge
@@ -41,7 +41,7 @@ public record MyPacket(int number) implements NetworkPacket<MyPacket> {
     public static final StreamCodec<FriendlyByteBuf, MyPacket> STREAM_CODEC =
             StreamCodecBuilder.<FriendlyByteBuf, MyPacket>create()
                     .add(CommonCodecs.INT, MyPacket::number)
-                    .build(values -> new MyPacket((Integer) values.get(0)));
+                    .build(MyPacket::new);
 
     @Override
     public void exec(NetworkContext.Context context) { //Different context class, similar usage
@@ -95,9 +95,9 @@ One of the big advantages of AlfinoLib is the standardised StreamCodec. As Forge
 
 There are a few ways to make a StreamCodec
 
-* `new StreamCodec<ByteBuf, Object>() {...}`  - Define encode/decode functions directly _(simplest and easiest in my opinion, shown in example below)_
+* `new StreamCodec<ByteBuf, Object>() {...}`  - Define encode/decode functions directly _(shown in example below)_
 * `StreamCodec.of(encode, decode)` - Define encode/decode from elsewhere
-* `StreamCodecBuilder<ByteBuf, Object>.create().add(...).build()` - Similar usage to the vanilla `composite`, but more limited.
+* `StreamCodecBuilder<ByteBuf, Object>.create().add(...).build()` - Similar usage to the vanilla's `StreamCodec.composite`/`RecordCodecBuilder`
 
 ```java
 public static final StreamCodec<RegistryFriendlyByteBuf, MyPacket> STREAM_CODEC = new StreamCodec<RegistryFriendlyByteBuf, MyPacket>() {
