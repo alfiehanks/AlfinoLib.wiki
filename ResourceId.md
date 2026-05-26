@@ -10,6 +10,9 @@ I present to you - not a `ResourceLocation`, not an `Identifier` but a combinati
     //Create a ResourceId with the modid and path
     public ResourceId myId = new ResourceId("modid", "path");
 
+    //Create from string
+    ResourceId id = ResourceId.parse("modid:path")
+
     //Converts the ResourceId to the correct ResourceLocation/Identifier depending on your version
     myId.mc()
 ```
